@@ -33,8 +33,7 @@ sns.set_style("whitegrid")
 plt.rcParams["figure.facecolor"] = "white"
 plt.rcParams["axes.facecolor"] = "white"
 
-# matplotlib.cm.get_cmap fue eliminado en versiones recientes de matplotlib;
-# matplotlib.colormaps[...] es la forma actual y funciona en todas las versiones.
+
 DARK2 = matplotlib.colormaps["Dark2"]
 ORRD = matplotlib.colormaps["OrRd"]
 
@@ -44,9 +43,7 @@ DIAS_ES = {
 }
 ORDEN_DIAS = ["Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo"]
 
-# ============================================================
-# ESTILOS (cajas de interpretacion gris con texto blanco)
-# ============================================================
+
 st.markdown(
     """
     <style>
@@ -99,7 +96,7 @@ def detectar_columna(df: pd.DataFrame, candidatos: list[str]):
     nombres de columna distintos a los esperados, p.ej. 'temp_c' o 'viento_kmh'."""
     cols_lower = {c.lower().strip(): c for c in df.columns}
 
-    # 1) Coincidencia exacta
+    # 1) Coincidencia 
     for cand in candidatos:
         if cand.lower() in cols_lower:
             return cols_lower[cand.lower()]
@@ -137,7 +134,7 @@ df_raw, err_data = cargar_dataset()
 df_res, err_res = cargar_resultados()
 
 # ------------------------------------------------------------
-# Deteccion flexible de columnas clave del dataset
+# Deteccion de columnas clave del dataset
 # ------------------------------------------------------------
 COL_MAP = {}
 if df_raw is not None:
@@ -169,9 +166,7 @@ if df_raw is not None:
     else:
         COL_MAP["dia_semana_txt"] = None
 
-# ============================================================
-# SIDEBAR - NAVEGACION Y FILTROS
-# ============================================================
+
 st.sidebar.title("Navegacion")
 pagina = st.sidebar.radio(
     "Ir a:",
